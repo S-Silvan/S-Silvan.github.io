@@ -1,0 +1,236 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow mono">// About Me</span>
+    <h1>{{ profile.title }} at {{ profile.company }} &amp; AI Engineer</h1>
+    <p class="lead">{{ profile.education }}</p>
+  </div>
+</section>
+
+<section class="section bio-section">
+  <div class="container bio-grid">
+    <div class="card bio-card">
+      <h2>Engineering Journey</h2>
+      @for (paragraph of profile.bioExtended; track paragraph) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+
+    <aside class="card quick-facts">
+      <h3>Profile Snapshot</h3>
+      <dl>
+        <div>
+          <dt>Current Role</dt>
+          <dd>{{ profile.title }} &#64; {{ profile.company }}</dd>
+        </div>
+        <div>
+          <dt>Experience</dt>
+          <dd>5+ Years (NIQ, Infosys, Salesqueen)</dd>
+        </div>
+        <div>
+          <dt>Core Focus</dt>
+          <dd>Full-Stack Architecture &amp; AI Engineering</dd>
+        </div>
+        <div>
+          <dt>Education</dt>
+          <dd>MBA (Business Data Analytics) &amp; B.E. CSE</dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>{{ profile.location }}</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section experience-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">// Career Timeline</span>
+      <h2>Experience &amp; Internships</h2>
+    </div>
+
+    <div class="timeline">
+      @for (exp of experiences; track exp.company + exp.role) {
+        <article class="card timeline-item" [class.current]="exp.current">
+          <div class="timeline-header">
+            <div>
+              <h3>{{ exp.role }}</h3>
+              <p class="company">{{ exp.company }} &middot; {{ exp.location }}</p>
+            </div>
+            <span class="pill" [class.pill-ai]="exp.current" [class.pill-primary]="!exp.current">
+              {{ exp.period }}
+            </span>
+          </div>
+
+          <p class="summary">{{ exp.summary }}</p>
+
+          <ul class="highlights">
+            @for (point of exp.highlights; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+
+          <div class="tag-row">
+            @for (tech of exp.stack; track tech) {
+              <span class="pill">{{ tech }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section education-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">// Academic Background</span>
+      <h2>Education</h2>
+    </div>
+
+    <div class="education-grid">
+      @for (edu of education; track edu.degree) {
+        <article class="card edu-card">
+          <div class="edu-top">
+            <span class="pill pill-primary">{{ edu.period }}</span>
+          </div>
+          <h3>{{ edu.degree }}</h3>
+          <p class="institution">{{ edu.institution }}</p>
+          <p class="focus">{{ edu.focus }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section certifications-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">// Verified Credentials</span>
+      <h2>Licenses &amp; Certifications</h2>
+      <p>Continuous learning across AI Agents, RAG, Java/Spring Boot, Kafka, and Engineering Leadership.</p>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="Certification categories">
+      @for (cat of certCategories; track cat) {
+        <button
+          type="button"
+          class="filter-btn"
+          [class.active]="selectedCertCategory() === cat"
+          (click)="selectCertCategory(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+
+    <div class="certs-grid">
+      @for (cert of filteredCertifications(); track cert.name + cert.issued) {
+        <article class="card cert-card">
+          <div class="cert-top">
+            <span
+              class="pill"
+              [class.pill-ai]="cert.category === 'AI & Agents'"
+              [class.pill-primary]="cert.category !== 'AI & Agents'"
+            >
+              {{ cert.category }}
+            </span>
+            <span class="mono cert-date">{{ cert.issued }}</span>
+          </div>
+          <h3>{{ cert.name }}</h3>
+          <p class="cert-issuer">{{ cert.issuer }}</p>
+          @if (cert.credentialId) {
+            <span class="mono cert-id">Credential ID: {{ cert.credentialId }}</span>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section skills-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">// Technical Matrix</span>
+      <h2>Skills &amp; Technologies</h2>
+      <p>Filter by domain to explore my AI Engineering, Java/Spring, Angular, and Cloud/DevOps stack.</p>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="Skill categories">
+      @for (cat of categories; track cat) {
+        <button
+          type="button"
+          class="filter-btn"
+          [class.active]="selectedCategory() === cat"
+          (click)="selectCategory(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+
+    <div class="skills-grid">
+      @for (skill of filteredSkills(); track skill.name) {
+        <div class="card skill-card">
+          <div class="skill-top">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span
+              class="pill"
+              [class.pill-ai]="skill.category === 'AI Engineering'"
+              [class.pill-primary]="skill.category !== 'AI Engineering'"
+            >
+              {{ skill.category }}
+            </span>
+          </div>
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              [class.ai-fill]="skill.category === 'AI Engineering'"
+              [style.width.%]="skill.level"
+            ></div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section gallery-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">// Project Gallery</span>
+      <h2>Builds &amp; Contributions</h2>
+    </div>
+
+    <div class="gallery-grid">
+      @for (project of projects; track project.title) {
+        <article class="card project-card">
+          @if (project.image) {
+            <div class="project-image">
+              <img [src]="project.image" [alt]="project.title" />
+            </div>
+          } @else {
+            <div class="project-image ai-placeholder">
+              <span class="mono">ENGINEERING // ARCHITECTURE</span>
+            </div>
+          }
+
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="pill pill-primary">{{ project.category }}</span>
+              <span class="project-role">{{ project.role }}</span>
+            </div>
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+            <div class="tag-row">
+              @for (tech of project.tech; track tech) {
+                <span class="pill">{{ tech }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

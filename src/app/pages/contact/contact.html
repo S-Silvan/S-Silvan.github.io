@@ -1,0 +1,127 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow mono">// Contact</span>
+    <h1>Let's Connect</h1>
+    <p class="lead">
+      Open to engineering leadership discussions, AI Engineering collaborations, and technical conversations.
+    </p>
+  </div>
+</section>
+
+<section class="section contact-section">
+  <div class="container contact-grid">
+    <aside class="card info-card">
+      <div class="profile-row">
+        <img [src]="profile.avatar" [alt]="profile.name" class="avatar" />
+        <div>
+          <h2>{{ profile.name }}</h2>
+          <p class="role">{{ profile.title }} &#64; {{ profile.company }}</p>
+          <span class="pill pill-ai">Full-Stack &amp; AI Engineering</span>
+        </div>
+      </div>
+
+      <div class="info-list">
+        <div class="info-item">
+          <span class="label">Education</span>
+          <p>{{ profile.education }}</p>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Location</span>
+          <p>{{ profile.location }}</p>
+        </div>
+
+        <div class="info-item">
+          <span class="label">Email</span>
+          <div class="email-row">
+            <a [href]="'mailto:' + profile.email" class="email-link">{{ profile.email }}</a>
+            <button type="button" class="copy-btn" (click)="copyEmail()">
+              {{ copied() ? 'Copied!' : 'Copy' }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="socials-block">
+        <span class="label">Social Profiles</span>
+        <div class="socials-grid">
+          @for (social of socialLinks; track social.name) {
+            <a
+              [href]="social.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-card"
+            >
+              <strong>{{ social.name }}</strong>
+              <span class="mono">{{ social.handle }}</span>
+            </a>
+          }
+        </div>
+      </div>
+    </aside>
+
+    <div class="card form-card">
+      <h2>Send a Message</h2>
+      <p class="form-subtitle">
+        Fill out the form below or email me directly at
+        <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>.
+      </p>
+
+      @if (submitted()) {
+        <div class="success-banner" role="status">
+          <strong>Message received!</strong>
+          <p>Thanks for reaching out. I will get back to you shortly.</p>
+          <button type="button" class="btn btn-outline" (click)="submitted.set(false)">
+            Send another message
+          </button>
+        </div>
+      } @else {
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input id="name" type="text" formControlName="name" placeholder="Jane Doe" />
+            @if (contactForm.controls.name.touched && contactForm.controls.name.invalid) {
+              <span class="error">Please enter your name (at least 2 characters).</span>
+            }
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" formControlName="email" placeholder="jane@example.com" />
+            @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) {
+              <span class="error">Please enter a valid email address.</span>
+            }
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input
+              id="subject"
+              type="text"
+              formControlName="subject"
+              placeholder="AI Engineering / Software Architecture"
+            />
+            @if (contactForm.controls.subject.touched && contactForm.controls.subject.invalid) {
+              <span class="error">Please enter a subject.</span>
+            }
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              rows="5"
+              formControlName="message"
+              placeholder="Tell me about your project or inquiry..."
+            ></textarea>
+            @if (contactForm.controls.message.touched && contactForm.controls.message.invalid) {
+              <span class="error">Please enter a message (at least 10 characters).</span>
+            }
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+        </form>
+      }
+    </div>
+  </div>
+</section>
